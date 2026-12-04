@@ -146,12 +146,12 @@ workflow also checks production dependencies. To update dependencies, apply
 compatible patches, raise affected minimum versions in `package.json`, regenerate
 the lockfile, and rerun validation; do not use `npm audit fix --force` blindly.
 
-Security review on **2026-11-12**: Next.js and eslint-config-next were updated to
-16.4.6, and vulnerable transitive dependencies were refreshed in the lockfile.
-The production audit reports **zero vulnerabilities**. The full audit reports
-**8 moderate findings** through the development-only typescript-eslint/minimatch
-chain ([GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)).
-Do not downgrade eslint-config-next to v15 or force a major minimatch override
-merely to silence the audit. Recheck compatible upstream releases during the
-next toolchain update. The older braces advisory is no longer reported by this
-lockfile's audit.
+Security review on **2026-12-03**: refreshed the development-only
+TypeScript ESLint/minimatch dependency chain and required cross-spawn 7.1.0 or
+newer within its compatible v7 line. Next.js and eslint-config-next remain on
+the existing 16.4.6 line. The full audit and production-only audit both report
+**zero vulnerabilities** for this lockfile. Audit results are time-specific;
+rerun both checks when updating or creating a new project.
+
+The CI workflow is currently disabled in GitHub. Run the checks locally before
+publishing; the presence of the workflow YAML does not mean it runs on push.
